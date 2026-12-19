@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KVR — สมาชิกชาวนา</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/member.css">
+<link rel="stylesheet" href="css/map.css">
+</head>
+<body>
+<div id="app">
+  <div class="hdr">🌾 KVR สมาชิกชาวนา</div>
+  <div class="wrap" id="home"></div>
+</div>
+<nav id="bnav"></nav>
+<div id="qrOv" onclick="this.classList.remove('on')"><div class="cfb"><div class="q">แสดงให้พนักงานสแกน</div><div id="qrBig" style="display:flex;justify-content:center;margin:14px 0"></div><div class="q" id="qrNo"></div><div class="s">แตะที่ไหนก็ได้เพื่อปิด</div></div></div>
+
+<div id="mapScr">
+  <div id="map"></div>
+  <div class="top">
+    <button class="pill back" onclick="closeMap()" aria-label="กลับ">←</button>
+    <div class="pill area"><b id="aRai">0.00 ไร่</b><span id="aSqm">0 ตร.ม.</span></div>
+  </div>
+  <div class="side">
+    <button class="sbtn" onclick="gps(true)" aria-label="ตำแหน่งฉัน">📍<small>ฉัน</small></button>
+    <button class="sbtn" onclick="toggleLayer()" aria-label="เปลี่ยนแผนที่">🛰️<small>แผนที่</small></button>
+    <button class="sbtn" onclick="map.zoomIn()" aria-label="ขยาย"><b>＋</b><small>ขยาย</small></button>
+    <button class="sbtn" onclick="map.zoomOut()" aria-label="ย่อ"><b>－</b><small>ย่อ</small></button>
+  </div>
+  <div class="hint" id="hint">ลากจุดเพื่อปรับขอบ · แตะ ＋ เพิ่มจุด · ลาก ✥ ย้ายทั้งแปลง</div>
+  <div class="tools">
+    <div class="trow">
+      <button class="t" onclick="addPt()"><span>➕</span>เพิ่มจุด</button>
+      <button class="t red off" id="btnDel" onclick="delPt()"><span>➖</span>ลบจุด</button>
+    </div>
+    <button class="btn gold" onclick="openSave()">✅ เสร็จ บันทึกแปลง</button>
+  </div>
+</div>
+
+<div class="sheetbg" id="sheet" onclick="if(event.target===this)closeSheet()">
+  <div class="sh">
+    <h2 id="shT">บันทึกแปลงนา</h2>
+    <div class="lbl">ชื่อแปลง</div>
+    <input class="tx" id="fName" maxlength="30">
+    <div class="lbl">ชนิดข้าว</div>
+    <div class="chips" id="chips"></div>
+    <button class="btn" onclick="savePlot()">บันทึก</button>
+  </div>
+</div>
+
+<div class="sheetbg" id="psheet" onclick="if(event.target===this)closeP()"><div class="sh" id="pBody"></div></div>
+
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/core.js"></script>
+<script src="js/cloud.js"></script>
+<script src="js/seed.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/member-state.js"></script>
+<script src="js/member-nav.js"></script>
+<script src="js/member-auth.js"></script>
+<script src="js/member-profile.js"></script>
+<script src="js/member-home.js"></script>
+<script src="js/member-sync.js"></script>
+<script src="js/member-map.js"></script>
+<script src="js/member-plots.js"></script>
+<script src="js/member-boot.js"></script>
+</body>
+</html>

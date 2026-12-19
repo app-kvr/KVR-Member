@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KVR — พนักงาน สะสมแต้ม</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/staff.css">
+</head>
+<body>
+<div id="app">
+  <div class="hdr">🌾 KVR พนักงาน · สะสมแต้ม</div>
+  <div class="wrap">
+
+    <!-- 1 หาสมาชิก -->
+    <div class="card" id="s1">
+      <button class="btn gold" onclick="scan()">📷 สแกน QR สมาชิก</button>
+      <div class="or">หรือใส่เบอร์โทร 10 หลัก / เลขบัตรประชาชน 13 หลัก</div>
+      <input class="tx big" id="q" inputmode="numeric" maxlength="17" placeholder="0891234567" oninput="nf()" onkeydown="if(event.key==='Enter')find()">
+      <div class="warn hide" id="nf"></div>
+      <button class="btn" onclick="find()">🔍 ค้นหาสมาชิก</button>
+      <button class="btn out hide" id="regB" style="margin-top:10px" onclick="showReg()">สมัครสมาชิกใหม่</button>
+    </div>
+
+    <!-- สมัครสมาชิกใหม่ -->
+    <div class="card hide" id="sR">
+      <div class="ch"><span>สมัครสมาชิกใหม่</span></div>
+      <div class="lbl">ชื่อ–นามสกุล *</div><input class="tx" id="rName" maxlength="60">
+      <div class="lbl">เบอร์โทร * (10 หลัก)</div><input class="tx" id="rPhone" inputmode="numeric" maxlength="10">
+      <div class="lbl">เลขบัตรประชาชน (ไม่บังคับ)</div><input class="tx" id="rCid" inputmode="numeric" maxlength="13">
+      <label class="chk"><input type="checkbox" id="rOk"><span>สมาชิกยินยอมให้ KVR เก็บและใช้ข้อมูลส่วนบุคคลเพื่อสะสมแต้มและให้บริการ</span></label>
+      <button class="btn mb10" onclick="register()">สมัครสมาชิก</button>
+      <button class="btn out" onclick="reset()">ยกเลิก</button>
+    </div>
+
+    <!-- 2 เพิ่มแต้ม / แลกรางวัล -->
+    <div class="card hide" id="s2">
+      <div class="name" id="mName"></div>
+      <div class="lbl" id="mSub"></div>
+      <div class="pts">แต้มสะสม <b id="mPts"></b></div>
+      <div class="mt"><button id="tAdd" class="on" onclick="setMode('add')">➕ เพิ่มแต้ม</button><button id="tRd" onclick="setMode('rd')">🎁 แลกรางวัล</button></div>
+      <div id="addBox">
+        <div class="lbl">ชนิดข้าว</div><div class="chips c2" id="rice"></div>
+        <div class="two">
+          <div><div class="lbl">น้ำหนัก (กก.)</div><input class="tx big" id="kg" inputmode="numeric" placeholder="1200" oninput="calc()"></div>
+          <div><div class="lbl">ราคา/กก. (บาท)</div><input class="tx big" id="pr" inputmode="decimal" placeholder="15.20" oninput="calc()"></div>
+        </div>
+        <div class="lbl">เลขตั๋วชั่ง (ถ้ามี)</div><input class="tx" id="tk" placeholder="TK-88891">
+        <div class="two">
+          <div class="sum">เป็นเงิน<br><b id="amt">0</b> ฿</div>
+          <div class="sum">ได้แต้ม<br><b id="gp">0</b></div>
+        </div>
+        <button class="btn gold" onclick="add()">✅ ยืนยัน เพิ่มแต้ม</button>
+      </div>
+      <div id="rdBox" class="hide"></div>
+      <button class="btn out" style="margin-top:14px" onclick="reset()">← เปลี่ยนสมาชิก</button>
+    </div>
+
+    <!-- 3 สำเร็จ -->
+    <div class="card ok hide" id="s3">
+      <div class="e">🎉</div>
+      <div class="name" id="okT"></div>
+      <div class="lbl" style="margin:6px 0 14px" id="okS"></div>
+      <button class="btn" onclick="reset()">ต่อรายถัดไป</button>
+    </div>
+
+    <div class="card">
+      <div class="ch"><span>รายการวันนี้</span></div>
+      <div id="logs"></div>
+    </div>
+  </div>
+</div>
+
+<div id="cam"><video id="vid" playsinline muted></video><div class="frame"></div><div class="camtxt">เล็งกล้องไปที่ QR ของสมาชิก</div><div class="camb"><button class="btn out" onclick="stopScan()">✕ ยกเลิก</button></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/core.js"></script>
+<script src="js/cloud.js"></script>
+<script src="js/seed.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/staff-scan.js"></script>
+<script src="js/staff.js"></script>
+</body>
+</html>
