@@ -1,0 +1,26 @@
+/* แอปพนักงาน */
+.or{text-align:center;color:var(--ink2);margin:14px 0 6px;font-size:15px}
+.warn{font-size:15px;color:var(--red);margin-bottom:8px}
+input.big{font-size:24px;font-weight:600;letter-spacing:1px}
+.name{font-size:24px;font-weight:800;line-height:1.2}
+.pts{margin:8px 0 4px;color:var(--ink2)}.pts b{color:var(--g2);font-size:24px}
+.sum{background:#F4F8F5;border-radius:14px;padding:10px;text-align:center;margin-bottom:12px;font-size:15px;color:var(--ink2)}
+.sum b{font-size:26px;color:var(--g2)}
+.ok{background:#E6F3EA;border:2px solid var(--g2);text-align:center}
+.ok .e{font-size:54px}
+.log{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--ln);font-size:17px}
+.log:last-child{border:none}.log b{font-size:19px;white-space:nowrap}
+.rw{display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding:12px 0;border-bottom:1px solid var(--ln)}
+.rw:last-child{border:none}.rw .ic{font-size:38px}
+.rwa{width:100%;display:flex;gap:10px;align-items:center}
+.rw .go{flex:1;min-height:56px;border-radius:14px;background:var(--gold);color:#1B1B1B;font-size:18px;font-weight:800}
+.rw .go:disabled{background:#E5E0D2;color:#9A9080}
+.rw .st{width:56px;height:56px;border-radius:14px;background:#EEF4F0;font-size:28px;font-weight:800;color:var(--g1)}
+.rw .st:disabled{opacity:.35}
+.rw .qn{min-width:44px;text-align:center;font-size:26px;font-weight:800}
+#cam{position:fixed;inset:0;z-index:100;background:#000;display:none;flex-direction:column}
+#cam.on{display:flex}
+#cam video{flex:1;width:100%;object-fit:cover;min-height:0}
+.frame{position:absolute;left:50%;top:38%;width:240px;height:240px;transform:translate(-50%,-50%);border:5px solid #F2DFA0;border-radius:24px;box-shadow:0 0 0 2000px rgba(0,0,0,.45)}
+.camtxt{position:absolute;top:calc(env(safe-area-inset-top,0px) + 16px);left:0;right:0;text-align:center;color:#fff;font-size:21px;font-weight:800}
+.camb{padding:16px 16px calc(env(safe-area-inset-bottom,0px) + 16px);background:#000}

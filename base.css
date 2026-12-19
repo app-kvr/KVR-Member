@@ -1,0 +1,41 @@
+/* KVR — สไตล์กลาง ใช้ร่วมกันทั้งแอปสมาชิกและแอปพนักงาน */
+:root{--g1:#1B4A38;--g2:#2E6B50;--gold:#C99B3E;--bg:#F4F1E8;--ink:#1E1B16;--ink2:#6B6356;--ln:#E2D9C8;--red:#B84A2F}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--bg);font-family:'Noto Sans Thai',sans-serif;color:var(--ink);font-size:17px}
+button{font-family:inherit;cursor:pointer;border:none}
+#app{max-width:520px;margin:0 auto;min-height:100%;padding-bottom:96px}
+.hdr{background:linear-gradient(150deg,var(--g1),var(--g2));color:#fff;font-size:19px;font-weight:800;padding:calc(env(safe-area-inset-top,0px) + 12px) 18px 14px;border-radius:0 0 22px 22px;box-shadow:0 4px 14px rgba(27,74,56,.25)}
+.wrap{padding:14px 12px}
+.card{background:#fff;border:1px solid var(--ln);border-radius:20px;padding:14px;margin-bottom:12px;box-shadow:0 2px 8px rgba(60,50,20,.07)}
+.lbl{font-size:16px;color:var(--ink2)}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;border-radius:16px;font-size:18px;font-weight:800;background:var(--g2);color:#fff}
+.btn.gold{background:var(--gold);color:#1B1B1B}
+.btn.out{background:#fff;color:var(--g2);border:2px solid var(--g2)}
+.btn.red{background:var(--red);color:#fff}
+.btn.redout{background:#fff;color:var(--red);border:2px solid var(--red)}
+.mb10{margin-bottom:10px}
+.empty{text-align:center;padding:16px 8px;color:var(--ink2)}
+.empty .e{font-size:54px}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 14px}
+.mt button{min-height:50px;border-radius:14px;background:#fff;border:2px solid var(--ln);font-size:18px;font-weight:800;color:var(--ink)}
+.mt button.on{background:var(--g2);border-color:var(--g2);color:#fff}
+input.tx{width:100%;font:inherit;font-size:19px;padding:11px 14px;border:2px solid var(--ln);border-radius:14px;margin:4px 0 10px;background:#fff;color:var(--ink)}
+input.tx:focus{outline:none;border-color:var(--g2)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chips{display:grid;grid-template-columns:1fr;gap:10px;margin:6px 0 16px}
+.chip{min-height:60px;border-radius:14px;background:#fff;border:2px solid var(--ln);font-size:19px;font-weight:600;color:var(--ink)}
+.chip.on{background:var(--g2);color:#fff;border-color:var(--g2)}
+.plus{color:var(--g2)}.minus{color:var(--red)}
+/* กล่องซ้อนทับ: ยืนยัน (#cf) และ QR (#qrOv) */
+#qrOv,#cf{position:fixed;inset:0;z-index:3500;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;padding:20px}
+#qrOv.on,#cf.on{display:flex}
+.cfb{background:#fff;border-radius:24px;padding:24px 20px;width:100%;max-width:400px;text-align:center}
+.cfb .q{font-size:24px;font-weight:800;margin-bottom:6px}
+.cfb .s{font-size:17px;color:var(--ink2);margin-bottom:18px}
+#toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#222;color:#fff;padding:14px 20px;border-radius:14px;z-index:4000;font-size:18px;display:none;max-width:90%;text-align:center}
+.ch{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;font-size:19px;font-weight:800}
+.ch small{font-size:14px;font-weight:600;color:var(--ink2)}
+.hide{display:none}
+.chips.c2{grid-template-columns:1fr 1fr}
+.chk{display:flex;gap:12px;align-items:flex-start;background:#F4F8F5;border-radius:14px;padding:12px;margin:4px 0 14px;font-size:15px;line-height:1.5;color:var(--ink2)}
+.chk input{width:28px;height:28px;flex-shrink:0;accent-color:var(--g2);margin-top:2px}
